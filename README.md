@@ -1,10 +1,6 @@
 # Lab 03: Modernizing to PaaS and Securing Secrets
 
-**Author:** Jhante Charles
-**Estimated Time:** 60 minutes
-**Difficulty:** Intermediate
-**Cloud Platform:** Microsoft Azure
-**Walkthrough Video:** [Watch the Loom walkthrough](INSERT_LOOM_LINK)
+**Walkthrough Video:** [Watch the Loom walkthrough] https://www.loom.com/share/c475a34f4d56446fa0c89506e0a878c8
 
 ---
 
