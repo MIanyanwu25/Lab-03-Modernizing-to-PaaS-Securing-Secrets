@@ -22,24 +22,8 @@ This pattern is commonly called **lift and modernize**, and it is one of the mos
 
 ## Architecture
 
-```
-┌─────────────────────────────────────────────────────┐
-│ rg-lab03-[yourname]                                 │
-│                                                     │
-│ ┌──────────────┐       ┌──────────────────────┐     │
-│ │ vm-web-01    │──────▶│ Azure Key Vault      │     │
-│ │ (from Lab 02)│       │ kv-lab03-[yourname]  │     │
-│ │              │       │ Secret: SQL Password │     │
-│ │ [Managed     │       └──────────────────────┘     │
-│ │  Identity    │                                    │
-│ │  Enabled]    │       ┌──────────────────────┐     │
-│ │              │──────▶│ Azure SQL Database   │     │
-│ └──────────────┘       │ sqldb-app            │     │
-│                        └──────────────────────┘     │
-│                                                     │
-│ ✖ vm-db-01 (DELETED, replaced by Azure SQL)         │
-└─────────────────────────────────────────────────────┘
-```
+<img width="2720" height="2080" alt="lab03_paas_keyvault_architecture" src="https://github.com/user-attachments/assets/1e909154-7e0d-422a-b135-0b7bdfd85a50" />
+
 
 **The flow:** `vm-web-01` uses its Managed Identity to retrieve the SQL password from Key Vault, then uses that password to connect to Azure SQL Database. At no point is the password stored in code or on the server.
 
@@ -170,16 +154,6 @@ If you are also finished with Lab 02, repeat the same steps for `rg-lab02-[yourn
 ## What I Would Do Differently
 
 The lab confirms the role assignment exists, but it never proves the VM can actually read the secret. If I ran it again, I would SSH into `vm-web-01`, use its Managed Identity to request a token, call Key Vault and retrieve `SqlAdminPassword`. Then I would remove the role assignment and confirm the same request fails. A role assignment existing and an identity successfully reading a secret are two different things, and the second one is the real proof.
-
-## Repository Structure
-
-```
-.
-├── README.md
-├── Lab03-PaaS-Key-Vault-SOP.pdf
-└── screenshots/
-    └── (add your lab screenshots here)
-```
 
 ## About This Series
 
